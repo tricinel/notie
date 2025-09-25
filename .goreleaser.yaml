@@ -1,0 +1,44 @@
+version: 2
+
+release:
+  prerelease: auto
+  draft: false
+
+builds:
+  - binary: notie
+    dir: ./cmd
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - windows
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      -w
+      -s
+      -extldflags '-static'
+      -X main.version={{.Version}}
+      -X main.gitCommit={{.Commit}}
+      -X main.buildDate={{.Date}}
+
+archives:
+  - formats: ['tar.gz']
+    format_overrides:
+      - goos: windows
+        formats: ['zip']
+
+homebrew_casks:
+  - name: notie
+    binary: notie
+    commit_msg_template: "Brew cask update for {{ .ProjectName }} version {{ .Tag }}"
+    directory: Casks
+    homepage: "https://github.com/tricinel/notie"
+    description: "A CLI tool for managing notebooks and notes"
+    skip_upload: true
+    repository:
+      owner: tricinel
+      name: homebrew-notie
+      token: "{{.Env.TAP_GITHUB_TOKEN}}"
