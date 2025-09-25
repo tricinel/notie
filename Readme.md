@@ -28,6 +28,43 @@ brew install notie
 
 ## Usage
 
+**All commands**
+
+```bash
+notie -h
+
+notie is a command-line tool for organising and managing your notes in different notebooks.
+
+Usage:
+  notie [command]
+
+Notebook management:
+  init        Initialise a new notebook in the current directory
+  notebooks   List all existing notebooks
+  open        Open the current notebook in your editor
+  purge       Purge deleted notebooks on the filesystem from the database
+  remove      Remove an existing notebook
+  use         Use the notebook with the alias
+  which       Show which notebook is currently used
+
+Note management:
+  daily       Add a new daily note
+  notes       List the notes from the current notebook in your editor
+  write       Add a new note in the current notebook
+
+Additional Commands:
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+
+Flags:
+      --debug      Enable debug output
+  -h, --help       help for notie
+      --no-color   Disable coloured output
+  -v, --verbose    Enable verbose output
+
+Use "notie [command] --help" for more information about a command.
+```
+
 ### Creating and managing notebooks
 
 **Create a new notebook:**
