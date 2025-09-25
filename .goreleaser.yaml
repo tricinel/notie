@@ -6,7 +6,6 @@ release:
 
 builds:
   - binary: notie
-    dir: ./cmd
     env:
       - CGO_ENABLED=0
     goos:

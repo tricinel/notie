@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/tricinel/notie/cmd/internal/cli"
+	"github.com/tricinel/notie/cmd/cli"
 	"github.com/tricinel/notie/internal/config"
 	"github.com/tricinel/notie/internal/db"
 )
